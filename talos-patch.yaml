@@ -1,0 +1,19 @@
+# Talos machine config patch for a minimal kube-proxy-free cluster.
+# Apply with: talosctl gen config ... --config-patch @talos-patch.yaml
+machine:
+  install:
+    disk: /dev/sda
+cluster:
+  allowSchedulingOnControlPlanes: true
+  network:
+    cni:
+      name: none
+  proxy:
+    disabled: true
+  apiServer:
+    admissionControl:
+    - name: PodSecurity
+      configuration:
+        exemptions:
+          namespaces:
+          - flux-operator-bootstrap
